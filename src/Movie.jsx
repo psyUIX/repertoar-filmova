@@ -1,12 +1,22 @@
 import './Movie.scss';
 
 function Movie(props) {
+    const price = props.price ?? 300;
+
     return (
         <div className="movie">
-            <img src="https://i.pinimg.com/736x/aa/f7/05/aaf705e06726ce3881288ae4be3ac5fe.jpg" alt={props.title} />
+            <img src={props.poster} alt={props.title} />
             <h3>{props.title}</h3>
-            <p>Sala: {props.hall}</p>
-            <p>Cena: {props.price}</p>
+
+            {props.hall
+               ? <p>Sala: {props.hall}</p>
+               : <p>Film jos uvek nije u ponudi</p>
+            }
+
+            <p>Cena: {price} dinara</p>
+
+             <button onClick={() => props.onReaction(props.title, "Like")}>👍 Like</button>
+            <button onClick={() => props.onReaction(props.title, "Dislike")}>👎 Dislike</button>
         </div>
     );
 }
